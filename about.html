@@ -1,0 +1,545 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>A propos - GIS Web Matam</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="css/fontawesome-all.min.css">
+    <style>
+        :root {
+            --primary-color: #2563eb;
+            --primary-dark: #1d4ed8;
+            --secondary-color: #10b981;
+            --accent-color: #f59e0b;
+            --dark-bg: #1f2937;
+            --darker-bg: #111827;
+            --light-bg: #f3f4f6;
+            --white: #ffffff;
+            --text-dark: #111827;
+            --text-gray: #6b7280;
+            --text-light: #9ca3af;
+            --border-color: #e5e7eb;
+            --shadow-sm: 0 1px 2px 0 rgba(0, 0, 0, 0.05);
+            --shadow-md: 0 4px 6px -1px rgba(0, 0, 0, 0.1);
+            --shadow-lg: 0 10px 15px -3px rgba(0, 0, 0, 0.1);
+            --shadow-xl: 0 20px 25px -5px rgba(0, 0, 0, 0.1);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            color: var(--text-dark);
+            line-height: 1.6;
+        }
+
+        .container {
+            max-width: 1000px;
+            margin: 0 auto;
+            padding: 2rem;
+        }
+
+        /* Header */
+        .page-header {
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(10px);
+            padding: 1rem 2rem;
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            z-index: 1000;
+            box-shadow: var(--shadow-md);
+        }
+
+        .header-content {
+            max-width: 1000px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+            text-decoration: none;
+            color: var(--primary-color);
+            font-weight: 700;
+            font-size: 1.25rem;
+        }
+
+        .logo-icon {
+            width: 40px;
+            height: 40px;
+            background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+        }
+
+        .back-btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            padding: 0.75rem 1.5rem;
+            background: linear-gradient(135deg, var(--primary-color), var(--primary-dark));
+            color: white;
+            text-decoration: none;
+            border-radius: 8px;
+            font-weight: 500;
+            transition: all 0.3s ease;
+            box-shadow: var(--shadow-md);
+        }
+
+        .back-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: var(--shadow-lg);
+        }
+
+        /* Main Content */
+        .main-content {
+            margin-top: 100px;
+            padding-bottom: 3rem;
+        }
+
+        .hero-section {
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(10px);
+            border-radius: 20px;
+            padding: 3rem;
+            margin-bottom: 2rem;
+            box-shadow: var(--shadow-xl);
+            text-align: center;
+        }
+
+        .hero-section h1 {
+            font-size: 2.5rem;
+            font-weight: 700;
+            color: var(--primary-color);
+            margin-bottom: 1rem;
+        }
+
+        .hero-section .subtitle {
+            font-size: 1.25rem;
+            color: var(--text-gray);
+            max-width: 600px;
+            margin: 0 auto;
+        }
+
+        /* Cards */
+        .card-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 1.5rem;
+            margin-bottom: 2rem;
+        }
+
+        .card {
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(10px);
+            border-radius: 16px;
+            padding: 2rem;
+            box-shadow: var(--shadow-lg);
+            transition: all 0.3s ease;
+        }
+
+        .card:hover {
+            transform: translateY(-5px);
+            box-shadow: var(--shadow-xl);
+        }
+
+        .card-icon {
+            width: 60px;
+            height: 60px;
+            background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 1.5rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .card h3 {
+            font-size: 1.25rem;
+            font-weight: 600;
+            color: var(--text-dark);
+            margin-bottom: 1rem;
+        }
+
+        .card p {
+            color: var(--text-gray);
+            font-size: 0.95rem;
+        }
+
+        .card ul {
+            list-style: none;
+            margin-top: 1rem;
+        }
+
+        .card ul li {
+            padding: 0.5rem 0;
+            color: var(--text-gray);
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .card ul li i {
+            color: var(--secondary-color);
+        }
+
+        /* Full Width Card */
+        .full-card {
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(10px);
+            border-radius: 16px;
+            padding: 2rem;
+            box-shadow: var(--shadow-lg);
+            margin-bottom: 2rem;
+        }
+
+        .full-card h3 {
+            font-size: 1.25rem;
+            font-weight: 600;
+            color: var(--text-dark);
+            margin-bottom: 1.5rem;
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+        }
+
+        .full-card h3 i {
+            color: var(--primary-color);
+        }
+
+        /* Layers Table */
+        .layers-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 1rem;
+        }
+
+        .layers-table th,
+        .layers-table td {
+            padding: 1rem;
+            text-align: left;
+            border-bottom: 1px solid var(--border-color);
+        }
+
+        .layers-table th {
+            background: var(--light-bg);
+            font-weight: 600;
+            color: var(--text-dark);
+        }
+
+        .layers-table td {
+            color: var(--text-gray);
+        }
+
+        .layers-table tr:hover {
+            background: var(--light-bg);
+        }
+
+        .layer-icon {
+            width: 24px;
+            height: 24px;
+            border-radius: 4px;
+            display: inline-block;
+            margin-right: 0.5rem;
+            vertical-align: middle;
+        }
+
+        /* Contact Section */
+        .contact-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 1.5rem;
+            margin-top: 1.5rem;
+        }
+
+        .contact-item {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            padding: 1rem;
+            background: var(--light-bg);
+            border-radius: 12px;
+        }
+
+        .contact-item i {
+            font-size: 1.5rem;
+            color: var(--primary-color);
+        }
+
+        .contact-item .label {
+            font-size: 0.85rem;
+            color: var(--text-light);
+        }
+
+        .contact-item .value {
+            font-weight: 500;
+            color: var(--text-dark);
+        }
+
+        /* Footer */
+        .footer {
+            text-align: center;
+            padding: 2rem;
+            color: rgba(255, 255, 255, 0.8);
+        }
+
+        .footer a {
+            color: white;
+            text-decoration: none;
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .container {
+                padding: 1rem;
+            }
+
+            .hero-section {
+                padding: 2rem 1.5rem;
+            }
+
+            .hero-section h1 {
+                font-size: 1.75rem;
+            }
+
+            .card-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .layers-table {
+                font-size: 0.85rem;
+            }
+
+            .layers-table th,
+            .layers-table td {
+                padding: 0.75rem 0.5rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header class="page-header">
+        <div class="header-content">
+            <a href="index.html" class="logo">
+                <div class="logo-icon">
+                    <i class="fas fa-globe"></i>
+                </div>
+                <span>GIS Web Matam</span>
+            </a>
+            <a href="index.html" class="back-btn">
+                <i class="fas fa-arrow-left"></i>
+                Retour a la carte
+            </a>
+        </div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="main-content">
+        <div class="container">
+            <!-- Hero Section -->
+            <section class="hero-section">
+                <h1>A propos de GIS Web Matam</h1>
+                <p class="subtitle">
+                    Application web SIG interactive pour l'exploration et l'analyse 
+                    des donnees geographiques de la region de Matam, Senegal.
+                </p>
+            </section>
+
+            <!-- Info Cards -->
+            <div class="card-grid">
+                <div class="card">
+                    <div class="card-icon">
+                        <i class="fas fa-map"></i>
+                    </div>
+                    <h3>Le Projet</h3>
+                    <p>
+                        GIS Web Matam est une application cartographique web permettant 
+                        de visualiser, explorer et analyser les donnees geographiques 
+                        de la region de Matam. Cette plateforme offre des outils 
+                        interactifs pour les requetes spatiales et attributaires.
+                    </p>
+                </div>
+
+                <div class="card">
+                    <div class="card-icon">
+                        <i class="fas fa-flag"></i>
+                    </div>
+                    <h3>La Region de Matam</h3>
+                    <p>
+                        Matam est une region situee au nord-est du Senegal, le long 
+                        du fleuve Senegal. Elle comprend 3 departements: Matam, Kanel 
+                        et Ranerou. La region couvre une superficie d'environ 29,616 km².
+                    </p>
+                </div>
+            </div>
+
+            <!-- Features Card -->
+            <div class="card-grid">
+                <div class="card">
+                    <div class="card-icon">
+                        <i class="fas fa-wrench"></i>
+                    </div>
+                    <h3>Fonctionnalites</h3>
+                    <ul>
+                        <li><i class="fas fa-check"></i> Visualisation multicouches</li>
+                        <li><i class="fas fa-check"></i> Requetes spatiales (rectangle/polygone)</li>
+                        <li><i class="fas fa-check"></i> Requetes attributaires</li>
+                        <li><i class="fas fa-check"></i> Outils de mesure</li>
+                        <li><i class="fas fa-check"></i> Export de donnees (GeoJSON, PNG)</li>
+                        <li><i class="fas fa-check"></i> Geolocalisation</li>
+                    </ul>
+                </div>
+
+                <div class="card">
+                    <div class="card-icon">
+                        <i class="fas fa-hdd"></i>
+                    </div>
+                    <h3>Sources des Donnees</h3>
+                    <ul>
+                        <li><i class="fas fa-check"></i> QGIS - Traitement SIG</li>
+                        <li><i class="fas fa-check"></i> OpenStreetMap - Fond de carte</li>
+                        <li><i class="fas fa-check"></i> Google Maps - Satellite/Terrain</li>
+                        <li><i class="fas fa-check"></i> CartoDB - Fond sombre</li>
+                        <li><i class="fas fa-check"></i> ANSD Senegal - Donnees admin</li>
+                        <li><i class="fas fa-check"></i> IGN Senegal - Limites admin</li>
+                    </ul>
+                </div>
+            </div>
+
+            <!-- Layers Table -->
+            <div class="full-card">
+                <h3><i class="fas fa-layer-group"></i> Couches Disponibles</h3>
+                <table class="layers-table">
+                    <thead>
+                        <tr>
+                            <th>Couche</th>
+                            <th>Type</th>
+                            <th>Description</th>
+                            <th>Attributs principaux</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td>
+                                <img src="legend/Region_matam_5.png" class="layer-icon" alt="">
+                                Region Matam
+                            </td>
+                            <td>Polygone</td>
+                            <td>Limite administrative de la region</td>
+                            <td>Code, Region, Statut</td>
+                        </tr>
+                        <tr>
+                            <td>
+                                <img src="legend/Dep_matam_6_MATAM1.png" class="layer-icon" alt="">
+                                Departements
+                            </td>
+                            <td>Polygone</td>
+                            <td>Limites des 3 departements</td>
+                            <td>dept, cod_dept, reg</td>
+                        </tr>
+                        <tr>
+                            <td>
+                                <img src="legend/Routes_matam_7.png" class="layer-icon" alt="">
+                                Routes
+                            </td>
+                            <td>Ligne</td>
+                            <td>Reseau routier de la region</td>
+                            <td>CODE, FONCTION, LONGUEUR</td>
+                        </tr>
+                        <tr>
+                            <td>
+                                <img src="legend/hydro_matam_8.png" class="layer-icon" alt="">
+                                Hydrographie
+                            </td>
+                            <td>Ligne</td>
+                            <td>Cours d'eau et fleuve Senegal</td>
+                            <td>CODE, NOM, LIBELLE</td>
+                        </tr>
+                        <tr>
+                            <td>
+                                <img src="legend/localites_matam_9.png" class="layer-icon" alt="">
+                                Localites
+                            </td>
+                            <td>Point</td>
+                            <td>Villages et localites</td>
+                            <td>NOM, NUM_VILLAG, ELEVATION</td>
+                        </tr>
+                        <tr>
+                            <td>
+                                <img src="legend/ecole_matam_10.png" class="layer-icon" alt="">
+                                Ecoles/Infrastructures
+                            </td>
+                            <td>Point</td>
+                            <td>Equipements et infrastructures</td>
+                            <td>Type, code, Nom</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+
+            <!-- Contact Section -->
+            <div class="full-card">
+                <h3><i class="fas fa-info-circle"></i> Contact et Credits</h3>
+                <div class="contact-grid">
+                    <div class="contact-item">
+                        <i class="fas fa-user"></i>
+                        <div>
+                            <div class="label">Auteur</div>
+                            <div class="value">Equipe GIS Matam</div>
+                        </div>
+                    </div>
+                    <div class="contact-item">
+                        <i class="fas fa-envelope"></i>
+                        <div>
+                            <div class="label">Email</div>
+                            <div class="value">contact@gismatam.sn</div>
+                        </div>
+                    </div>
+                    <div class="contact-item">
+                        <i class="fas fa-code"></i>
+                        <div>
+                            <div class="label">Technologie</div>
+                            <div class="value">Leaflet JS / QGIS2Web</div>
+                        </div>
+                    </div>
+                    <div class="contact-item">
+                        <i class="fas fa-calendar"></i>
+                        <div>
+                            <div class="label">Version</div>
+                            <div class="value">2.0 - 2026</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <p>&copy; 2026 GIS Web Matam - Tous droits reserves</p>
+        <p>
+            Propulse par <a href="https://leafletjs.com" target="_blank">Leaflet</a> | 
+            <a href="https://qgis.org" target="_blank">QGIS</a>
+        </p>
+    </footer>
+</body>
+</html>
